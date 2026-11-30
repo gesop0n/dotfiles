@@ -18,7 +18,7 @@
   # root の launchd daemon で古い世代を消して GC する（既定は日曜 3:15）。
   nix.gc = {
     automatic = true;
-    options = "--delete-older-than 30d";
+    options = "--delete-older-than 7d";
   };
   # 同じ内容のファイルをハードリンクにまとめる（既定は日曜 4:15）。
   nix.optimise.automatic = true;
