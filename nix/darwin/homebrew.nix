@@ -51,6 +51,9 @@
       # core を nix で入れると app はそれを nix 管理と判定して更新せず、app の更新で
       # 要求される最低版 (core_min) に nixpkgs が追いつくまで動かなくなるため、nix では入れない。
       "herdr-app"
+      # Google Antigravity 2.0 (エージェントを束ねる GUI アプリ)。CLI (agy) は
+      # home-manager/packages.nix で nix から入れる。アプリは自身の自動更新に任せる。
+      "antigravity"
     ];
   };
 }

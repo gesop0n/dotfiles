@@ -41,7 +41,8 @@
     };
 
     # Google Antigravity CLI (agy)。nixpkgs の antigravity-cli は数パッチ遅れるため、
-    # 公式リリースを毎日取り込む flake を使う。GUI 版 (Antigravity 2.0 / IDE) は入れない。
+    # 公式リリースを毎日取り込む flake を使う。GUI 版 (Antigravity 2.0) は自己更新させたいので
+    # darwin/homebrew.nix の cask で入れ、ここからは CLI だけを使う。
     antigravity-nix = {
       url = "github:jacopone/antigravity-nix";
       inputs.nixpkgs.follows = "nixpkgs";
