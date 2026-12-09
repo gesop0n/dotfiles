@@ -15,6 +15,7 @@
     ./claude.nix
     ./codex
     ./grok
+    ./antigravity.nix
     ./zed.nix
     ./skills
     ./herdr.nix
