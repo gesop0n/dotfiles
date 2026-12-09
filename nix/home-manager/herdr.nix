@@ -19,8 +19,7 @@
       # 最初から false にしてオンボーディングをスキップする。
       onboarding = false;
 
-      # WezTerm / Neovim の配色 (Catppuccin Mocha) と揃える。
-      theme.name = "catppuccin";
+      theme.name = "dracula";
 
       keys.command = [
         {
