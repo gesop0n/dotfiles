@@ -45,12 +45,6 @@
       # nix-darwin の programs._1password-gui は /Applications へ読み取り専用で rsync するため
       # アプリの自己更新と噛み合わない。cask はアプリ自身の自動更新に任せられる。
       "1password"
-      # Herdr のデスクトップアプリ (Herdr 2)。TUI の herdr (home-manager/herdr.nix) とは別物で、
-      # 端末とエージェントは herdr-core (hc) が動かす。core は app の初回起動時の
-      # "Install it for me" で ~/.local/bin に入れ、以後は app が自身と互換のある版へ更新する。
-      # core を nix で入れると app はそれを nix 管理と判定して更新せず、app の更新で
-      # 要求される最低版 (core_min) に nixpkgs が追いつくまで動かなくなるため、nix では入れない。
-      "herdr-app"
       # Google Antigravity 2.0 (エージェントを束ねる GUI アプリ)。CLI (agy) は
       # home-manager/packages.nix で nix から入れる。アプリは自身の自動更新に任せる。
       "antigravity"
