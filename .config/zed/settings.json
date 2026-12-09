@@ -1,4 +1,5 @@
 {
+  "diff_view_style": "unified",
   "agent_servers": {
     },
   "show_edit_predictions": false,
