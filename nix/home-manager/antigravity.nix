@@ -1,5 +1,30 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
+  home = config.home.homeDirectory;
+
+  # Antigravity 2.0 のターミナルは sandbox-exec の中で動き、既定ではワークスペースと
+  # 一部のシステムパスしか見えない。シェルは $SHELL ではなく PATH から zsh を引くので、
+  # /etc/profiles/per-user/gesopon/bin/zsh (実体は /nix/store) を exec できずに
+  # code 71 で落ち、毎回サンドボックスの外で再実行されていた。
+  #
+  # read_file で許したパスは読み取り専用で見え、そこにあるバイナリも実行できる
+  # (Antigravity 2.40.1 で実測)。write_file は読み書き両方を許す。
+  managedPermissionGrants = [
+    "read_file(/nix)"
+    # mise の shim と、node / pnpm など mise で入れたツールの本体。
+    "read_file(${home}/.local/share/mise)"
+    # mise はキャッシュと、プロジェクトの mise.toml を追跡する symlink を書く。
+    # 書けなくても動くが、毎回 WARN が出る。同じ state 配下の trusted-configs は
+    # 書かせない (サンドボックスの中から mise.toml を trust させないため)。
+    "write_file(${home}/Library/Caches/mise)"
+    "write_file(${home}/.local/state/mise/tracked-configs)"
+  ];
+
   # MCP サーバーは PATH を絞られた状態で起動されうるので、command は絶対パスで指定する
   # (nix/home-manager/claude.nix と同じサーバーを同じパスで指している)。
   #
@@ -55,6 +80,29 @@ in
         "$MCP_CONFIG" > "$MCP_CONFIG.tmp" \
         && mv "$MCP_CONFIG.tmp" "$MCP_CONFIG" \
         || echo "antigravity: ~/.gemini/config/mcp_config.json の更新に失敗した"
+    fi
+  '';
+
+  # Settings > General > Permissions > Tool permissions > File access rules は、
+  # ~/.gemini/config/config.json の userSettings.globalPermissionGrants.allow に
+  # read_file(<path>) / write_file(<path>) の形で保存される。
+  #
+  # このファイルはアプリが書き換える実ファイルなので、mcp_config.json と同じく activation で
+  # 足りないものだけを末尾に足す。UI で足した・消したものには触れず、管理をやめたものも消さない。
+  # ファイルはアプリの初回起動で作られ、移行済みフラグなども入るので、まだ無ければ作らずに飛ばす。
+  home.activation.antigravityPermissions = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    AG_CONFIG="$HOME/.gemini/config/config.json"
+
+    if [ -s "$AG_CONFIG" ]; then
+      AG_TMP="$(mktemp "$AG_CONFIG.XXXXXX")"
+      ${pkgs.jq}/bin/jq --argjson grants '${builtins.toJSON managedPermissionGrants}' '
+        (.userSettings.globalPermissionGrants.allow // []) as $cur
+        | .userSettings.globalPermissionGrants.allow = $cur + ($grants - $cur)
+      ' "$AG_CONFIG" > "$AG_TMP" \
+        && mv "$AG_TMP" "$AG_CONFIG" \
+        || { rm -f "$AG_TMP"; echo "antigravity: ~/.gemini/config/config.json の更新に失敗した"; }
+    else
+      echo "antigravity: ~/.gemini/config/config.json がまだ無いので権限の追加を飛ばした (アプリを一度起動してから rebuild し直す)"
     fi
   '';
 }
