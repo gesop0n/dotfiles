@@ -19,6 +19,7 @@
     ./zed.nix
     ./skills
     ./herdr.nix
+    ./t3code.nix
     ./gtr.nix
     ./nh.nix
   ];
