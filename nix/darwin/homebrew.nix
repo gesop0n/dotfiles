@@ -54,6 +54,8 @@
       # CLI (t3) もアプリ同梱のものを使い、curl / npx では入れない。別の版が同じ ~/.t3 の DB を
       # 触ると migration の不整合で起動できなくなりうる。
       "t3-code"
+      # Aqua Voice (音声入力アプリ)。nixpkgs にないため cask で入れる。アプリは自身の自動更新に任せる。
+      "aqua-voice"
     ];
   };
 }
