@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 {
   # ui-ux-pro-max: UI/UX の設計判断を data/ の CSV から検索して組み立てる skill。
   #
@@ -14,5 +14,14 @@
   # upstream は skill 本体を .claude/skills/ui-ux-pro-max にのみ持つ
   # (.agents/ はリポジトリには無く、公式 CLI が配布時に生成する側のレイアウト)。
   # SKILL.md のほかに data/ references/ scripts/ を含むのでディレクトリごと配る。
-  my.agentSkills.ui-ux-pro-max = "${inputs.ui-ux-pro-max-skill}/.claude/skills/ui-ux-pro-max";
+  #
+  # input のパスをそのまま配ると、symlink の実体が /nix/store/<hash>-source/.claude/...
+  # になる。Antigravity はパスに .claude ディレクトリを含むファイルの読み取りを
+  # 権限設定と関係なく拒否する (`(?i)(^|[:/])\.claude(/|$)` に一致すると
+  # "Matches hardcoded system protection boundary rule." になる。2.40.1 で確認)。
+  # そのため、.claude を含まない store パスへ写してから配る。
+  # scripts/ は自分の位置から data/ を引くだけなので、写しても動く。
+  my.agentSkills.ui-ux-pro-max = pkgs.runCommandLocal "ui-ux-pro-max-skill" { } ''
+    cp -R ${inputs.ui-ux-pro-max-skill}/.claude/skills/ui-ux-pro-max $out
+  '';
 }

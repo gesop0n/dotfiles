@@ -22,6 +22,9 @@ let
   # home.file は source が存在しなくても黙ってリンク切れの symlink を作る。
   # upstream がディレクトリ構成を変えたときに気付けるよう、SKILL.md が
   # 無ければビルドを失敗させる。
+  #
+  # Antigravity はパスに .claude ディレクトリを含むファイルを読まないので
+  # (ui-ux-pro-max.nix を参照)、source のパスに .claude/ があってもビルドを失敗させる。
   checked =
     name: source:
     pkgs.runCommandLocal "agent-skill-${name}" { } ''
@@ -29,6 +32,12 @@ let
         echo "agent skill '${name}': ${source}/SKILL.md が存在しない" >&2
         exit 1
       fi
+      case ${source} in
+        */.claude/*)
+          echo "agent skill '${name}': ${source} のパスに .claude/ が含まれ、Antigravity が読めない" >&2
+          exit 1
+          ;;
+      esac
       ln -s ${source} $out
     '';
 in
