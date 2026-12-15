@@ -37,7 +37,6 @@
       "docker-desktop"
       "skim"
       "zed"
-      "tailscale-app"
       "obsidian"
       "zotero"
       # 1Password のデスクトップアプリ。CLI (op) は home-manager/packages.nix の
