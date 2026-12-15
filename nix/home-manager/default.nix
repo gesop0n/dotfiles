@@ -20,6 +20,7 @@
     ./skills
     ./herdr.nix
     ./t3code.nix
+    ./instructions.nix
     ./gtr.nix
     ./nh.nix
   ];
