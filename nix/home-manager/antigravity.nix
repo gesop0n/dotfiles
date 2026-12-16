@@ -34,8 +34,9 @@ let
   managedMcpServers = {
     # codegraph : コードベースの symbol / 呼び出し関係を SQLite の知識グラフとして引く。
     # 実体は mise 管理の npm パッケージ (mise.nix の tools."npm:@colbymchenry/codegraph")。
+    # mise の shim を指す。理由は .config/.codex/config.toml の MCP サーバーの節にある。
     codegraph = {
-      command = "/Users/gesopon/.local/share/mise/installs/npm-colbymchenry-codegraph/latest/bin/codegraph";
+      command = "/Users/gesopon/.local/share/mise/shims/codegraph";
       args = [
         "serve"
         "--mcp"

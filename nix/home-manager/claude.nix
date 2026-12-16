@@ -3,7 +3,8 @@ let
   managedMcpServers = {
     codegraph = {
       type = "stdio";
-      command = "/Users/gesopon/.local/share/mise/installs/npm-colbymchenry-codegraph/latest/bin/codegraph";
+      # mise の shim を指す。理由は .config/.codex/config.toml の MCP サーバーの節にある。
+      command = "/Users/gesopon/.local/share/mise/shims/codegraph";
       args = [
         "serve"
         "--mcp"

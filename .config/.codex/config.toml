@@ -174,12 +174,15 @@ network_access = false
 #
 # MCP サーバーは PATH を絞られた状態で起動されうるので、command は絶対パスで指定する
 # (Claude Code 側の nix/home-manager/claude.nix も同じパスを指している)。
+# mise で入れたものは mise の shim (~/.local/share/mise/shims/) を指す。shim は PATH が
+# 絞られていても node などを自分で探す。インストール先の中のパスを直接書くと、mise の入れ方が
+# 変わったときに起動しなくなる (npm バックエンドが aube になり、bin/ が node_modules/.bin/ へ移った)。
 
 # codegraph : コードベースの symbol / 呼び出し関係を SQLite の知識グラフとして引く。
 # 実体は mise 管理の npm パッケージ (mise.nix の tools."npm:@colbymchenry/codegraph")。
 # .codegraph/ が無いプロジェクトでは projectPath を渡すか、`codegraph init` が必要。
 [mcp_servers.codegraph]
-command = "/Users/gesopon/.local/share/mise/installs/npm-colbymchenry-codegraph/latest/bin/codegraph"
+command = "/Users/gesopon/.local/share/mise/shims/codegraph"
 args = ["serve", "--mcp"]
 
 # plamo-translate : PFN の PLaMo で訳す (mise.nix の tools."pypi:plamo-translate")。
