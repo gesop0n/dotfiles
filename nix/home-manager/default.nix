@@ -14,7 +14,6 @@
     ./lazygit.nix
     ./claude.nix
     ./codex
-    ./grok
     ./antigravity.nix
     ./zed.nix
     ./skills
