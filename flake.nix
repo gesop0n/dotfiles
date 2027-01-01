@@ -55,6 +55,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Vim 操作向けの自作軽量 GUI コードエディタ (Rust / GPUI)。
+    # CLI の `gle` と macOS バンドルの Gledit.app を提供する。
+    # gledit 側は rust-overlay を使わず自身の nixpkgs の rustc でビルドしており、
+    # gpui が要求する rustc バージョンが dotfiles の nixpkgs より先行することがあるため
+    # nixpkgs.follows は付けない。
+    gledit = {
+      url = "github:gesop0n/gledit";
+    };
+
     nixvim = {
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";

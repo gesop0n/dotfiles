@@ -5,6 +5,14 @@
   ...
 }:
 let
+  gledit = inputs.gledit.packages.${system}.default;
+  # T3 Code の「Open in ...」は固定リストのエディタのみ検出するため、
+  # 未使用のエディタ名 (codium) を gle へのシムとして PATH に置く。
+  gleditT3Shim = pkgs.runCommand "gledit-t3-shim" { } ''
+    mkdir -p $out/bin
+    ln -s ${gledit}/bin/gle $out/bin/codium
+  '';
+
   # jacopone/antigravity-nix の agy は公式バイナリを置くだけで、自己更新を止めていない。
   # store は read-only なので cask 版 (antigravity-cli) と同じく AGY_CLI_DISABLE_AUTO_UPDATE で止め、
   # 更新は `nix flake update antigravity-nix` に任せる (codex のラッパーと同じ扱い)。
@@ -39,6 +47,8 @@ in
     _1password-cli
 
     # Development Tools
+    gledit # Vim 操作向けの軽量 GUI コードエディタ (自作, gle / Gledit.app)
+    gleditT3Shim
     gh
     nixd
     d2
